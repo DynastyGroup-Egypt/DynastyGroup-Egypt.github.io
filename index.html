@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>洪杰 Hong Jie — 室内设计 · 装饰工程 · 招投标</title>
+<meta name="description" content="洪杰，常驻埃及新开罗的室内设计师与投标项目负责人。王朝建筑装饰工程有限公司。室内设计、装饰施工、招投标文件编制与 BOQ 工程量清单，中英阿三语交付。">
+<meta property="og:title" content="洪杰 Hong Jie — 室内设计 · 装饰工程 · 招投标">
+<meta property="og:description" content="Interior design, fit-out and tendering in Egypt. From CAD plans to priced BOQ.">
+<meta property="og:type" content="profile">
+<style>
+/* ============================================================
+   基础变量
+   ============================================================ */
+:root{
+  --paper:#F4F1EA;
+  --paper-2:#EDE9DF;
+  --ink:#131611;
+  --ink-soft:#3A3F36;
+  --muted:#7A7F72;
+  --line:rgba(19,22,17,.14);
+  --line-soft:rgba(19,22,17,.07);
+  --gold:#B08D4F;
+  --dark:#11140F;
+  --dark-2:#191D17;
+  --sans:"Inter","Helvetica Neue","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --serif:"Georgia","Times New Roman","Songti SC","STSong","SimSun",serif;
+  --pad:clamp(20px,5vw,72px);
+  --maxw:1180px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+::selection{background:var(--gold);color:#fff}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4,p{margin:0}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+
+/* ============================================================
+   版心与通用节奏
+   ============================================================ */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+.section{padding:clamp(52px,6.5vw,96px) 0;border-top:1px solid var(--line)}
+
+.sec-head{display:flex;align-items:baseline;gap:clamp(14px,3vw,34px);margin-bottom:clamp(34px,5vw,64px);flex-wrap:wrap}
+.sec-num{
+  font-family:var(--serif);font-size:.82rem;letter-spacing:.18em;
+  color:var(--gold);white-space:nowrap;
+}
+.sec-title{
+  font-size:clamp(1.4rem,2.9vw,2.1rem);font-weight:600;
+  letter-spacing:-.02em;line-height:1.3;
+}
+.sec-note{
+  margin-left:auto;color:var(--muted);font-size:.82rem;
+  letter-spacing:.06em;text-transform:uppercase;
+}
+
+/* 滚动渐显：默认可见，仅在 JS 正常时启用动画（避免脚本失败导致整页空白） */
+.reveal{opacity:1;transform:none}
+.js-anim .reveal{
+  opacity:0;transform:translateY(22px);
+  transition:opacity .85s cubic-bezier(.22,.61,.36,1),transform .85s cubic-bezier(.22,.61,.36,1);
+}
+.js-anim .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js-anim .reveal{opacity:1;transform:none;transition:none}
+}
+
+/* ============================================================
+   导航
+   ============================================================ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:20px;padding:14px var(--pad);
+  background:rgba(244,241,234,.82);
+  backdrop-filter:saturate(180%) blur(14px);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid transparent;
+  transition:border-color .3s,background .3s;
+}
+.nav.solid{border-bottom-color:var(--line)}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand-mark{
+  width:30px;height:30px;flex:none;border:1px solid var(--ink);
+  display:grid;place-items:center;font-family:var(--serif);
+  font-size:.8rem;letter-spacing:.02em;line-height:1;
+}
+.brand-txt{font-size:.9rem;font-weight:600;letter-spacing:.02em;white-space:nowrap}
+.brand-sub{font-size:.68rem;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+
+.nav-links{display:flex;align-items:center;gap:clamp(16px,2.4vw,30px)}
+.nav-links a{
+  font-size:.83rem;letter-spacing:.04em;color:var(--ink-soft);
+  position:relative;padding:4px 0;transition:color .2s;
+}
+.nav-links a::after{
+  content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--gold);
+  transition:width .3s cubic-bezier(.22,.61,.36,1);
+}
+.nav-links a:hover,.nav-links a.active{color:var(--ink)}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+
+.lang{display:flex;align-items:center;border:1px solid var(--line);flex:none}
+.lang button{
+  padding:5px 10px;font-size:.72rem;letter-spacing:.1em;color:var(--muted);
+  transition:background .2s,color .2s;
+}
+.lang button+button{border-left:1px solid var(--line)}
+.lang button.on{background:var(--ink);color:var(--paper)}
+
+@media (max-width:820px){
+  .nav-links{display:none}
+  .brand-sub{display:none}
+}
+
+/* ============================================================
+   Hero
+   ============================================================ */
+.hero{
+  position:relative;padding-top:clamp(104px,15vw,150px);padding-bottom:clamp(48px,7vw,84px);
+  overflow:hidden;
+}
+.hero-grid-bg{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(to right,var(--line-soft) 1px,transparent 1px),
+    linear-gradient(to bottom,var(--line-soft) 1px,transparent 1px);
+  background-size:clamp(46px,6vw,78px) clamp(46px,6vw,78px);
+  mask-image:radial-gradient(120% 90% at 78% 0%,#000 0%,transparent 72%);
+  -webkit-mask-image:radial-gradient(120% 90% at 78% 0%,#000 0%,transparent 72%);
+}
+.hero-inner{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,60px);align-items:center}
+@media (max-width:960px){
+  .hero-inner{grid-template-columns:1fr}
+  .hero-art{order:-1;max-width:520px}
+}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);
+  margin-bottom:clamp(18px,2.6vw,26px);
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--gold);flex:none}
+
+.hero-name{
+  font-size:clamp(3.4rem,9.2vw,7rem);line-height:.92;letter-spacing:-.045em;
+  font-weight:600;margin-bottom:.16em;
+}
+.hero-name-lat{
+  font-family:var(--serif);font-style:italic;font-weight:400;
+  font-size:clamp(1.5rem,3.6vw,2.5rem);letter-spacing:-.01em;
+  color:var(--gold);margin-bottom:clamp(20px,3vw,30px);
+}
+.hero-role{
+  font-size:clamp(1rem,1.7vw,1.22rem);font-weight:500;letter-spacing:.01em;
+  padding-bottom:clamp(16px,2.4vw,24px);margin-bottom:clamp(16px,2.4vw,24px);
+  border-bottom:1px solid var(--line);
+  display:flex;gap:12px;flex-wrap:wrap;align-items:center;
+}
+.hero-role span.dot{width:4px;height:4px;border-radius:50%;background:var(--gold);flex:none}
+.hero-lead{
+  font-size:clamp(.95rem,1.5vw,1.06rem);color:var(--ink-soft);max-width:46ch;
+  line-height:1.85;
+}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:clamp(26px,3.6vw,38px)}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:13px 22px;font-size:.86rem;letter-spacing:.03em;
+  border:1px solid var(--ink);transition:background .25s,color .25s,transform .25s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-fill{background:var(--ink);color:var(--paper)}
+.btn-fill:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn-ghost:hover{background:var(--ink);color:var(--paper)}
+.btn .arw{transition:transform .25s}
+.btn:hover .arw{transform:translateX(4px)}
+
+/* Hero 轴测线稿 */
+.hero-art{position:relative}
+.hero-art svg{width:100%;height:auto;overflow:visible}
+.hero-art .stroke{stroke:var(--ink);stroke-width:1;fill:none;opacity:.5}
+.hero-art .stroke-thin{stroke:var(--ink);stroke-width:.6;fill:none;opacity:.22}
+.hero-art .fill-soft{fill:rgba(19,22,17,.045)}
+.hero-art .goldst{stroke:var(--gold);stroke-width:1;fill:none;opacity:.85}
+.art-cap{
+  font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+  display:flex;justify-content:space-between;margin-top:12px;border-top:1px solid var(--line-soft);padding-top:9px;
+}
+
+/* ============================================================
+   Facts 条
+   ============================================================ */
+.facts{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.fact{padding:clamp(20px,3vw,30px) clamp(14px,2vw,24px);border-left:1px solid var(--line)}
+.fact:first-child{border-left:0;padding-left:0}
+.fact-k{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.fact-v{font-size:clamp(.86rem,1.3vw,.98rem);font-weight:500;line-height:1.55}
+@media (max-width:760px){
+  .facts-grid{grid-template-columns:1fr 1fr}
+  .fact{border-left:0;border-top:1px solid var(--line);padding-left:0}
+  .fact:nth-child(-n+2){border-top:0}
+  .fact:nth-child(even){border-left:1px solid var(--line);padding-left:clamp(14px,2vw,24px)}
+}
+
+/* ============================================================
+   关于
+   ============================================================ */
+.about-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,6vw,80px)}
+@media (max-width:860px){.about-grid{grid-template-columns:1fr}}
+.about-h{
+  font-size:clamp(1.4rem,2.7vw,2rem);line-height:1.45;font-weight:500;letter-spacing:-.01em;
+}
+.about-h em{font-family:var(--serif);font-style:italic;color:var(--gold)}
+.about-body p{color:var(--ink-soft);margin-bottom:1.15em;font-size:.97rem;line-height:1.9}
+.about-body p:last-child{margin-bottom:0}
+.quote{
+  border-left:2px solid var(--gold);padding-left:18px;margin-top:26px;
+  font-family:var(--serif);font-style:italic;font-size:1.02rem;color:var(--ink-soft);line-height:1.8;
+}
+
+/* ============================================================
+   能力卡片
+   ============================================================ */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+@media (max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.cards{grid-template-columns:1fr}}
+.card{
+  background:var(--paper);padding:clamp(22px,3vw,32px);
+  display:flex;flex-direction:column;gap:10px;min-height:210px;
+  transition:background .3s;position:relative;
+}
+.card:hover{background:#fff}
+.card-no{
+  font-family:var(--serif);font-size:.78rem;letter-spacing:.14em;color:var(--gold);
+}
+.card h3{font-size:1.02rem;font-weight:600;letter-spacing:-.005em;line-height:1.45}
+.card p{font-size:.875rem;color:var(--muted);line-height:1.8}
+.card-en{
+  margin-top:auto;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);opacity:.75;
+  padding-top:12px;
+}
+
+/* ============================================================
+   流程
+   ============================================================ */
+.process{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(22px,3vw,34px) clamp(20px,3vw,30px)}
+@media (max-width:860px){.process{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.process{grid-template-columns:1fr}}
+.step{position:relative;padding-top:20px;border-top:1px solid var(--line)}
+.step::before{
+  content:"";position:absolute;top:-1px;left:0;width:38px;height:1px;background:var(--gold);
+}
+.step-n{font-family:var(--serif);font-size:.74rem;letter-spacing:.16em;color:var(--gold);margin-bottom:9px}
+.step h3{font-size:.98rem;font-weight:600;margin-bottom:6px}
+.step p{font-size:.86rem;color:var(--muted);line-height:1.78}
+
+/* ============================================================
+   工具栈
+   ============================================================ */
+.stack-wrap{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(24px,5vw,60px);align-items:start}
+@media (max-width:820px){.stack-wrap{grid-template-columns:1fr}}
+.stack-lead{font-size:.95rem;color:var(--ink-soft);line-height:1.85;max-width:36ch}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{
+  border:1px solid var(--line);padding:9px 15px;font-size:.82rem;letter-spacing:.02em;
+  color:var(--ink-soft);transition:border-color .25s,color .25s,background .25s;
+}
+.chip:hover{border-color:var(--ink);color:var(--ink);background:#fff}
+
+/* ============================================================
+   联系（深色收尾）
+   ============================================================ */
+.contact{
+  background:var(--dark);color:var(--paper);
+  padding:clamp(64px,9vw,120px) 0 clamp(34px,5vw,54px);
+  position:relative;overflow:hidden;
+}
+.contact::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(to right,rgba(244,241,234,.055) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(244,241,234,.055) 1px,transparent 1px);
+  background-size:clamp(46px,6vw,78px) clamp(46px,6vw,78px);
+  mask-image:radial-gradient(90% 100% at 20% 0%,#000,transparent 75%);
+  -webkit-mask-image:radial-gradient(90% 100% at 20% 0%,#000,transparent 75%);
+}
+.contact .wrap{position:relative}
+.contact .sec-head{border:0;margin-bottom:clamp(30px,4vw,48px)}
+.contact .sec-num{color:var(--gold)}
+.contact-title{
+  font-size:clamp(1.8rem,4.2vw,3.2rem);line-height:1.22;letter-spacing:-.02em;font-weight:600;
+  max-width:26ch;margin-bottom:clamp(14px,2.4vw,22px);
+  text-wrap:balance;
+}
+.contact-title em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--gold)}
+.contact-sub{color:rgba(244,241,234,.62);max-width:52ch;font-size:.95rem;line-height:1.85}
+
+.contact-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+  background:rgba(244,241,234,.13);border:1px solid rgba(244,241,234,.13);
+  margin-top:clamp(32px,5vw,54px);
+}
+@media (max-width:760px){.contact-grid{grid-template-columns:1fr}}
+.c-item{background:var(--dark);padding:clamp(20px,3vw,28px)}
+.c-k{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(244,241,234,.5);margin-bottom:9px}
+.c-v{font-size:.95rem;line-height:1.6}
+.c-v a{border-bottom:1px solid rgba(201,169,106,.5);transition:color .2s,border-color .2s}
+.c-v a:hover{color:var(--gold);border-color:var(--gold)}
+
+.contact-foot{
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  margin-top:clamp(36px,5vw,60px);padding-top:20px;
+  border-top:1px solid rgba(244,241,234,.13);
+  font-size:.74rem;color:rgba(244,241,234,.42);letter-spacing:.04em;
+}
+.contact-foot a:hover{color:var(--gold)}
+</style>
+<script>document.documentElement.classList.add('js-anim');</script>
+</head>
+<body>
+
+<!-- ================= 导航 ================= -->
+<header class="nav" id="nav">
+  <a class="brand" href="#home">
+    <span class="brand-mark">HJ</span>
+    <span>
+      <span class="brand-txt" data-i18n="brand.name">洪杰</span><br>
+      <span class="brand-sub" data-i18n="brand.sub">室内设计 · 装饰工程</span>
+    </span>
+  </a>
+
+  <nav class="nav-links">
+    <a href="#about" data-i18n="nav.about">关于</a>
+    <a href="#capabilities" data-i18n="nav.cap">专业能力</a>
+    <a href="#process" data-i18n="nav.process">工作流程</a>
+    <a href="#stack" data-i18n="nav.stack">工具</a>
+    <a href="#contact" data-i18n="nav.contact">联系</a>
+  </nav>
+
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="zh" class="on">中文</button>
+    <button type="button" data-lang="en">EN</button>
+  </div>
+</header>
+
+<main>
+  <!-- ================= Hero ================= -->
+  <section class="hero" id="home">
+    <div class="hero-grid-bg"></div>
+    <div class="wrap hero-inner">
+      <div>
+        <div class="eyebrow" data-i18n="hero.eyebrow">室内设计 · 装饰工程 · 招投标</div>
+        <h1 class="hero-name" data-i18n="hero.name">洪杰</h1>
+        <div class="hero-name-lat" data-i18n="hero.nameLat">Hong Jie</div>
+        <div class="hero-role">
+          <span data-i18n="hero.role1">投标与项目负责人</span>
+          <span class="dot"></span>
+          <span data-i18n="hero.role2">室内设计师</span>
+        </div>
+        <p class="hero-lead" data-i18n="hero.lead">在开罗做设计与工程。从 CAD 平面到施工现场，从效果图到工程量清单——把空间想法做成可施工、可计价、可交付的方案。</p>
+        <div class="hero-actions">
+          <a class="btn btn-fill" href="#capabilities">
+            <span data-i18n="hero.cta1">查看专业能力</span><span class="arw">→</span>
+          </a>
+          <a class="btn btn-ghost" href="#contact">
+            <span data-i18n="hero.cta2">取得联系</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 平面线稿（抽象示意，非具体项目图） -->
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 420 400" fill="none">
+          <!-- 网格 -->
+          <g class="stroke-thin">
+            <path d="M20 20H400V380H20Z"/>
+            <path d="M20 110H400M20 200H400M20 290H400"/>
+            <path d="M115 20V380M210 20V380M305 20V380"/>
+          </g>
+          <!-- 平面外框 -->
+          <path class="stroke" d="M62 78H356V322H62Z"/>
+          <!-- 内墙 -->
+          <path class="stroke" d="M216 78V198"/>
+          <path class="stroke" d="M216 258H356"/>
+          <path class="stroke" d="M62 198H152"/>
+          <!-- 门洞（留白示意） -->
+          <path class="goldst" d="M216 198V214"/>
+          <path class="goldst" d="M166 198H152"/>
+          <!-- 家具块 -->
+          <rect class="fill-soft stroke" x="86" y="104" width="96" height="54"/>
+          <rect class="fill-soft stroke" x="86" y="228" width="56" height="56"/>
+          <rect class="fill-soft stroke" x="240" y="104" width="86" height="66"/>
+          <rect class="fill-soft stroke" x="240" y="278" width="94" height="26"/>
+          <!-- 轴网标注 -->
+          <g class="stroke-thin">
+            <path d="M62 350H356"/>
+            <path d="M62 344V356M216 344V356M356 344V356"/>
+          </g>
+          <!-- 尺寸箭头 -->
+          <g class="goldst">
+            <path d="M62 62H356"/>
+            <path d="M62 55V69M356 55V69"/>
+          </g>
+          <!-- 圆形辅助 -->
+          <circle class="stroke-thin" cx="308" cy="150" r="34"/>
+          <circle class="stroke-thin" cx="308" cy="150" r="46"/>
+        </svg>
+        <div class="art-cap">
+          <span data-i18n="hero.art1">平面 / 立面 / 清单</span>
+          <span>Concept Layout</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Facts ================= -->
+  <section class="facts">
+    <div class="wrap">
+      <div class="facts-grid">
+        <div class="fact">
+          <div class="fact-k" data-i18n="fact1.k">工作语言</div>
+          <div class="fact-v" data-i18n="fact1.v">中文 · English · العربية</div>
+        </div>
+        <div class="fact">
+          <div class="fact-k" data-i18n="fact2.k">服务区域</div>
+          <div class="fact-v" data-i18n="fact2.v">埃及 · 沙特 · 中国</div>
+        </div>
+        <div class="fact">
+          <div class="fact-k" data-i18n="fact3.k">核心板块</div>
+          <div class="fact-v" data-i18n="fact3.v">设计 · 施工 · 投标 · 算量</div>
+        </div>
+        <div class="fact">
+          <div class="fact-k" data-i18n="fact4.k">交付文件</div>
+          <div class="fact-v" data-i18n="fact4.v">图纸 · 清单 · 效果图 · 动画</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 关于 ================= -->
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">01</span>
+        <h2 class="sec-title" data-i18n="about.title">关于我</h2>
+        <span class="sec-note">Profile</span>
+      </div>
+
+      <div class="about-grid">
+        <div class="reveal">
+          <h3 class="about-h" data-i18n="about.h">
+            设计要能落地，报价要经得起核对。<em>两件事我都做。</em>
+          </h3>
+          <div class="quote" data-i18n="about.quote">“图纸、清单、现场，三者对得上，工程才算真正开始。”</div>
+        </div>
+
+        <div class="about-body reveal">
+          <p data-i18n="about.p1">我任职于王朝建筑装饰工程有限公司，常驻埃及新开罗（Al Yasmin 2），负责埃及区域的室内设计、装饰工程与招投标工作，业务同时辐射沙特等「一带一路」沿线市场。</p>
+          <p data-i18n="about.p2">日常工作横跨两条线。一条是设计与呈现：平面布局、吊顶与立面深化、材料与工艺选型、3D 效果图与空间漫游；另一条是商务与成本：投标文件编制、图纸算量、BOQ 工程量清单、材料询价与三语对照文件。</p>
+          <p data-i18n="about.p3">在跨语言、跨标准的项目里，最耗时的往往不是画图，而是让业主、监理和施工队对同一张图、同一份清单达成一致。我的工作就是把这层对齐做扎实——这也决定了项目最后是赚钱还是返工。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 专业能力 ================= -->
+  <section class="section" id="capabilities">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">02</span>
+        <h2 class="sec-title" data-i18n="cap.title">专业能力</h2>
+        <span class="sec-note">What I do</span>
+      </div>
+
+      <div class="cards reveal">
+        <article class="card">
+          <div class="card-no">01</div>
+          <h3 data-i18n="cap.1.t">室内设计与空间规划</h3>
+          <p data-i18n="cap.1.d">办公、展厅、商业与住宅空间的平面布局、动线组织、材质与色彩方案，从概念到施工图一气贯通。</p>
+          <div class="card-en">Interior Design</div>
+        </article>
+        <article class="card">
+          <div class="card-no">02</div>
+          <h3 data-i18n="cap.2.t">装饰工程施工</h3>
+          <p data-i18n="cap.2.d">吊顶、隔墙、地面、油漆与木作工艺落地；按图施工、工序穿插与现场协调，控制工期与质量。</p>
+          <div class="card-en">Fit-out &amp; Execution</div>
+        </article>
+        <article class="card">
+          <div class="card-no">03</div>
+          <h3 data-i18n="cap.3.t">招投标文件编制</h3>
+          <p data-i18n="cap.3.d">技术标与商务标编制，中、英、阿三语对照，适配埃及本地招标习惯与业主评审口径。</p>
+          <div class="card-en">Tender Documentation</div>
+        </article>
+        <article class="card">
+          <div class="card-no">04</div>
+          <h3 data-i18n="cap.4.t">工程量清单与算量</h3>
+          <p data-i18n="cap.4.d">墙体拆除与新建、砌体、脚手架等分项算量，逐层拆分统计，按当地市场价组价并核对偏差。</p>
+          <div class="card-en">BOQ &amp; Take-off</div>
+        </article>
+        <article class="card">
+          <div class="card-no">05</div>
+          <h3 data-i18n="cap.5.t">效果图与空间漫游</h3>
+          <p data-i18n="cap.5.d">高清效果图、彩平图与空间漫游动画，用于方案汇报、业主决策与投标演示。</p>
+          <div class="card-en">Visualization</div>
+        </article>
+        <article class="card">
+          <div class="card-no">06</div>
+          <h3 data-i18n="cap.6.t">数字化设计工具链</h3>
+          <p data-i18n="cap.6.d">SketchUp、酷家乐、Blender、Unreal Engine 与 AI 辅助出图协同，压缩方案迭代与出图周期。</p>
+          <div class="card-en">Digital Workflow</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 工作流程 ================= -->
+  <section class="section" id="process">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">03</span>
+        <h2 class="sec-title" data-i18n="proc.title">工作流程</h2>
+        <span class="sec-note">How it runs</span>
+      </div>
+
+      <div class="process reveal">
+        <div class="step">
+          <div class="step-n">01</div>
+          <h3 data-i18n="proc.1.t">需求与现场</h3>
+          <p data-i18n="proc.1.d">现场踏勘、量房与需求梳理，明确功能、预算与工期边界。</p>
+        </div>
+        <div class="step">
+          <div class="step-n">02</div>
+          <h3 data-i18n="proc.2.t">方案设计</h3>
+          <p data-i18n="proc.2.d">平面布局与动线推敲，材料与工艺方向确认，输出多方案比较。</p>
+        </div>
+        <div class="step">
+          <div class="step-n">03</div>
+          <h3 data-i18n="proc.3.t">效果呈现</h3>
+          <p data-i18n="proc.3.d">效果图与漫游动画，让业主在动工前就看见完成后的空间。</p>
+        </div>
+        <div class="step">
+          <div class="step-n">04</div>
+          <h3 data-i18n="proc.4.t">算量与报价</h3>
+          <p data-i18n="proc.4.d">图纸算量、BOQ 清单与市场询价，形成可逐项核对的报价。</p>
+        </div>
+        <div class="step">
+          <div class="step-n">05</div>
+          <h3 data-i18n="proc.5.t">投标与商务</h3>
+          <p data-i18n="proc.5.d">投标文件编制与澄清答疑，三语版本同步，确保口径一致。</p>
+        </div>
+        <div class="step">
+          <div class="step-n">06</div>
+          <h3 data-i18n="proc.6.t">施工与交付</h3>
+          <p data-i18n="proc.6.d">按图施工、工序验收与变更管理，直至交付与后期维护。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 工具 ================= -->
+  <section class="section" id="stack">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">04</span>
+        <h2 class="sec-title" data-i18n="stack.title">常用工具</h2>
+        <span class="sec-note">Toolset</span>
+      </div>
+
+      <div class="stack-wrap reveal">
+        <p class="stack-lead" data-i18n="stack.lead">设计与表达用建模和渲染工具完成，成本与文件用表格和图纸体系闭环。工具只是手段，标准统一才是目的。</p>
+        <div class="chips">
+          <span class="chip">AutoCAD</span>
+          <span class="chip">SketchUp 2024</span>
+          <span class="chip">酷家乐</span>
+          <span class="chip">Blender</span>
+          <span class="chip">Unreal Engine</span>
+          <span class="chip">Stable Diffusion</span>
+          <span class="chip">Seedance</span>
+          <span class="chip">Excel / BOQ</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= 联系 ================= -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-num">05</span>
+      <h2 class="sec-title" style="color:var(--paper)" data-i18n="contact.title">联系</h2>
+      <span class="sec-note" style="color:rgba(244,241,234,.45)">Get in touch</span>
+    </div>
+
+    <h3 class="contact-title reveal" data-i18n="contact.h">有项目要落地？<em>先把图纸和清单说清楚。</em></h3>
+    <p class="contact-sub reveal" data-i18n="contact.sub">室内设计、装饰施工、招投标文件与工程量清单相关的问题，欢迎直接联系。中、英、阿三语均可沟通。</p>
+
+    <div class="contact-grid reveal">
+      <div class="c-item">
+        <div class="c-k" data-i18n="contact.k1">所在地</div>
+        <div class="c-v" data-i18n="contact.v1">埃及 · 新开罗 Al Yasmin 2</div>
+      </div>
+      <div class="c-item">
+        <div class="c-k" data-i18n="contact.k2">所在机构</div>
+        <div class="c-v" data-i18n="contact.v2">王朝建筑装饰工程有限公司</div>
+      </div>
+      <div class="c-item">
+        <div class="c-k" data-i18n="contact.k3">GitHub</div>
+        <div class="c-v"><a id="gh-link" href="https://github.com/DynastyGroup-Egypt" target="_blank" rel="noopener">github.com/DynastyGroup-Egypt</a></div>
+      </div>
+    </div>
+
+    <div class="contact-foot">
+      <span data-i18n="footer.copy">© <span id="year">2026</span> 洪杰 · Hong Jie</span>
+      <span data-i18n="footer.note">Interior Design · Fit-out · Tendering — Cairo, Egypt</span>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 文案字典 ---------- */
+  var I18N = {
+    zh: {
+      "brand.name": "洪杰",
+      "brand.sub": "室内设计 · 装饰工程",
+      "nav.about": "关于",
+      "nav.cap": "专业能力",
+      "nav.process": "工作流程",
+      "nav.stack": "工具",
+      "nav.contact": "联系",
+      "hero.eyebrow": "室内设计 · 装饰工程 · 招投标",
+      "hero.name": "洪杰",
+      "hero.nameLat": "Hong Jie",
+      "hero.role1": "投标与项目负责人",
+      "hero.role2": "室内设计师",
+      "hero.lead": "在开罗做设计与工程。从 CAD 平面到施工现场，从效果图到工程量清单——把空间想法做成可施工、可计价、可交付的方案。",
+      "hero.cta1": "查看专业能力",
+      "hero.cta2": "取得联系",
+      "hero.art1": "平面 / 立面 / 清单",
+      "fact1.k": "工作语言", "fact1.v": "中文 · English · العربية",
+      "fact2.k": "服务区域", "fact2.v": "埃及 · 沙特 · 中国",
+      "fact3.k": "核心板块", "fact3.v": "设计 · 施工 · 投标 · 算量",
+      "fact4.k": "交付文件", "fact4.v": "图纸 · 清单 · 效果图 · 动画",
+      "about.title": "关于我",
+      "about.h": "设计要能落地，报价要经得起核对。<em>两件事我都做。</em>",
+      "about.quote": "“图纸、清单、现场，三者对得上，工程才算真正开始。”",
+      "about.p1": "我任职于王朝建筑装饰工程有限公司，常驻埃及新开罗（Al Yasmin 2），负责埃及区域的室内设计、装饰工程与招投标工作，业务同时辐射沙特等「一带一路」沿线市场。",
+      "about.p2": "日常工作横跨两条线。一条是设计与呈现：平面布局、吊顶与立面深化、材料与工艺选型、3D 效果图与空间漫游；另一条是商务与成本：投标文件编制、图纸算量、BOQ 工程量清单、材料询价与三语对照文件。",
+      "about.p3": "在跨语言、跨标准的项目里，最耗时的往往不是画图，而是让业主、监理和施工队对同一张图、同一份清单达成一致。我的工作就是把这层对齐做扎实——这也决定了项目最后是赚钱还是返工。",
+      "cap.title": "专业能力",
+      "cap.1.t": "室内设计与空间规划", "cap.1.d": "办公、展厅、商业与住宅空间的平面布局、动线组织、材质与色彩方案，从概念到施工图一气贯通。",
+      "cap.2.t": "装饰工程施工", "cap.2.d": "吊顶、隔墙、地面、油漆与木作工艺落地；按图施工、工序穿插与现场协调，控制工期与质量。",
+      "cap.3.t": "招投标文件编制", "cap.3.d": "技术标与商务标编制，中、英、阿三语对照，适配埃及本地招标习惯与业主评审口径。",
+      "cap.4.t": "工程量清单与算量", "cap.4.d": "墙体拆除与新建、砌体、脚手架等分项算量，逐层拆分统计，按当地市场价组价并核对偏差。",
+      "cap.5.t": "效果图与空间漫游", "cap.5.d": "高清效果图、彩平图与空间漫游动画，用于方案汇报、业主决策与投标演示。",
+      "cap.6.t": "数字化设计工具链", "cap.6.d": "SketchUp、酷家乐、Blender、Unreal Engine 与 AI 辅助出图协同，压缩方案迭代与出图周期。",
+      "proc.title": "工作流程",
+      "proc.1.t": "需求与现场", "proc.1.d": "现场踏勘、量房与需求梳理，明确功能、预算与工期边界。",
+      "proc.2.t": "方案设计", "proc.2.d": "平面布局与动线推敲，材料与工艺方向确认，输出多方案比较。",
+      "proc.3.t": "效果呈现", "proc.3.d": "效果图与漫游动画，让业主在动工前就看见完成后的空间。",
+      "proc.4.t": "算量与报价", "proc.4.d": "图纸算量、BOQ 清单与市场询价，形成可逐项核对的报价。",
+      "proc.5.t": "投标与商务", "proc.5.d": "投标文件编制与澄清答疑，三语版本同步，确保口径一致。",
+      "proc.6.t": "施工与交付", "proc.6.d": "按图施工、工序验收与变更管理，直至交付与后期维护。",
+      "stack.title": "常用工具",
+      "stack.lead": "设计与表达用建模和渲染工具完成，成本与文件用表格和图纸体系闭环。工具只是手段，标准统一才是目的。",
+      "contact.title": "联系",
+      "contact.h": "有项目要落地？<em>先把图纸和清单说清楚。</em>",
+      "contact.sub": "室内设计、装饰施工、招投标文件与工程量清单相关的问题，欢迎直接联系。中、英、阿三语均可沟通。",
+      "contact.k1": "所在地", "contact.v1": "埃及 · 新开罗 Al Yasmin 2",
+      "contact.k2": "所在机构", "contact.v2": "王朝建筑装饰工程有限公司",
+      "contact.k3": "GitHub",
+      "footer.copy": '© <span id="year">2026</span> 洪杰 · Hong Jie',
+      "footer.note": "Interior Design · Fit-out · Tendering — Cairo, Egypt"
+    },
+    en: {
+      "brand.name": "Hong Jie",
+      "brand.sub": "Interior · Fit-out",
+      "nav.about": "About",
+      "nav.cap": "Expertise",
+      "nav.process": "Process",
+      "nav.stack": "Toolset",
+      "nav.contact": "Contact",
+      "hero.eyebrow": "Interior Design · Fit-out · Tendering",
+      "hero.name": "Hong Jie",
+      "hero.nameLat": "洪杰",
+      "hero.role1": "Bidding &amp; Project Lead",
+      "hero.role2": "Interior Designer",
+      "hero.lead": "Designing and building in Cairo. From CAD plans to site execution, from renders to a priced BOQ — turning spatial ideas into work that can be built, costed and delivered.",
+      "hero.cta1": "See expertise",
+      "hero.cta2": "Get in touch",
+      "hero.art1": "Plan / Elevation / BOQ",
+      "fact1.k": "Working languages", "fact1.v": "中文 · English · العربية",
+      "fact2.k": "Markets", "fact2.v": "Egypt · Saudi Arabia · China",
+      "fact3.k": "Core scope", "fact3.v": "Design · Fit-out · BOQ",
+      "fact4.k": "Deliverables", "fact4.v": "Drawings · BOQ · Renders · Animation",
+      "about.title": "About",
+      "about.h": "Design has to be buildable, and a price has to survive scrutiny. <em>I do both.</em>",
+      "about.quote": "“When drawings, bill of quantities and site all agree, the project can finally start.”",
+      "about.p1": "I work at Dynasty Architectural Decoration Engineering Co., Ltd., based in New Cairo (Al Yasmin 2), Egypt, where I handle interior design, fit-out works and tendering for the Egyptian market — with projects extending into Saudi Arabia and other Belt and Road markets.",
+      "about.p2": "The work runs on two tracks. One is design and presentation: space planning, ceiling and elevation detailing, material and finish selection, 3D renders and walkthroughs. The other is commercial: tender documents, quantity take-off, BOQ, material pricing and trilingual documentation.",
+      "about.p3": "In cross-language, cross-standard projects the slow part is rarely drawing — it is getting the client, the consultant and the site team to agree on the same drawing and the same bill. That alignment is the job, and it decides whether a project ends in profit or in rework.",
+      "cap.title": "Expertise",
+      "cap.1.t": "Interior Design &amp; Space Planning", "cap.1.d": "Layout, circulation, materials and colour for offices, showrooms, retail and residential spaces — from concept through to construction drawings.",
+      "cap.2.t": "Fit-out &amp; Execution", "cap.2.d": "Ceilings, partitions, flooring, painting and joinery delivered on site; sequencing, coordination and quality control against the drawings.",
+      "cap.3.t": "Tender Documentation", "cap.3.d": "Technical and commercial proposals prepared in Chinese, English and Arabic, aligned with Egyptian tendering practice and client evaluation criteria.",
+      "cap.4.t": "BOQ &amp; Quantity Take-off", "cap.4.d": "Take-off for demolition, new walls, masonry and scaffolding, broken down floor by floor, priced at local market rates and reconciled against variance.",
+      "cap.5.t": "Visualization &amp; Walkthrough", "cap.5.d": "High-resolution renders, coloured plans and spatial walkthrough animation for design reviews, client sign-off and tender presentations.",
+      "cap.6.t": "Digital Design Workflow", "cap.6.d": "SketchUp, Kujiale, Blender, Unreal Engine and AI-assisted output working together to shorten iteration and drawing production.",
+      "proc.title": "Process",
+      "proc.1.t": "Brief &amp; Survey", "proc.1.d": "Site survey, measurement and brief definition — function, budget and programme boundaries set early.",
+      "proc.2.t": "Concept Design", "proc.2.d": "Layout and circulation studies, material and detailing direction, with options compared side by side.",
+      "proc.3.t": "Visualization", "proc.3.d": "Renders and walkthroughs so the client sees the finished space before work starts.",
+      "proc.4.t": "Take-off &amp; Pricing", "proc.4.d": "Quantity take-off, BOQ and market pricing, producing a quotation that can be checked line by line.",
+      "proc.5.t": "Tender &amp; Commercial", "proc.5.d": "Tender documents and clarifications, kept consistent across all three language versions.",
+      "proc.6.t": "Construction &amp; Handover", "proc.6.d": "Construction to drawings, stage inspections and change management through to handover.",
+      "stack.title": "Toolset",
+      "stack.lead": "Design and presentation run on modelling and rendering tools; cost and documentation close the loop through spreadsheets and drawing sets. Tools are means — one shared standard is the point.",
+      "contact.title": "Contact",
+      "contact.h": "A project to deliver? <em>Start with the drawings and the bill.</em>",
+      "contact.sub": "For interior design, fit-out, tender documents or BOQ work, feel free to reach out. Chinese, English and Arabic all work.",
+      "contact.k1": "Based in", "contact.v1": "New Cairo, Al Yasmin 2, Egypt",
+      "contact.k2": "Company", "contact.v2": "Dynasty Architectural Decoration Engineering Co., Ltd.",
+      "contact.k3": "GitHub",
+      "footer.copy": '© <span id="year">2026</span> Hong Jie · 洪杰',
+      "footer.note": "Interior Design · Fit-out · Tendering — Cairo, Egypt"
+    }
+  };
+
+  var TITLES = {
+    zh: "洪杰 Hong Jie — 室内设计 · 装饰工程 · 招投标",
+    en: "Hong Jie — Interior Design · Fit-out · Tendering in Cairo"
+  };
+
+  /* ---------- 按 data-i18n 键渲染 ---------- */
+  function applyLang(lang){
+    var dict = I18N[lang] || I18N.zh;
+    var nodes = document.querySelectorAll("[data-i18n]");
+    for (var i = 0; i < nodes.length; i++){
+      var key = nodes[i].getAttribute("data-i18n");
+      if (dict[key] !== undefined) nodes[i].innerHTML = dict[key];
+    }
+    document.documentElement.setAttribute("lang", lang === "en" ? "en" : "zh-CN");
+    document.title = TITLES[lang] || TITLES.zh;
+
+    var btns = document.querySelectorAll(".lang button");
+    for (var j = 0; j < btns.length; j++){
+      btns[j].classList.toggle("on", btns[j].getAttribute("data-lang") === lang);
+    }
+    try { localStorage.setItem("hj-lang", lang); } catch(e){}
+    setYear();
+  }
+
+  function setYear(){
+    var y = document.getElementById("year");
+    if (y) y.textContent = new Date().getFullYear();
+  }
+
+  /* ---------- 语言按钮 ---------- */
+  var langBtns = document.querySelectorAll(".lang button");
+  for (var k = 0; k < langBtns.length; k++){
+    langBtns[k].addEventListener("click", function(){
+      applyLang(this.getAttribute("data-lang"));
+    });
+  }
+
+  /* ---------- 初始语言：记忆 > 浏览器 ---------- */
+  var saved = null;
+  try { saved = localStorage.getItem("hj-lang"); } catch(e){}
+  if (!saved){
+    saved = (navigator.language || "zh").toLowerCase().indexOf("zh") === 0 ? "zh" : "en";
+  }
+  applyLang(saved);
+
+  /* ---------- 滚动渐显 ---------- */
+  var items = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){
+          en.target.classList.add("in");
+          io.unobserve(en.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -12% 0px", threshold: 0.12 });
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* ---------- 导航状态 ---------- */
+  var nav = document.getElementById("nav");
+  var links = document.querySelectorAll(".nav-links a");
+  var sections = [];
+  links.forEach(function(a){
+    var id = a.getAttribute("href").slice(1);
+    var el = document.getElementById(id);
+    if (el) sections.push({ link: a, el: el });
+  });
+
+  function onScroll(){
+    var y = window.scrollY || window.pageYOffset;
+    nav.classList.toggle("solid", y > 12);
+    var cur = null;
+    sections.forEach(function(s){
+      if (s.el.getBoundingClientRect().top <= 120) cur = s;
+    });
+    links.forEach(function(a){ a.classList.remove("active"); });
+    if (cur) cur.link.classList.add("active");
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>

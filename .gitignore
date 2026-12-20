@@ -1,0 +1,9 @@
+# 本地临时文件
+_dev.json
+_preview*.png
+_check.html
+_en.html
+
+# 系统文件
+Thumbs.db
+.DS_Store
