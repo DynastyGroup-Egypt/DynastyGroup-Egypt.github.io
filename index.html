@@ -141,7 +141,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .hero-inner{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,60px);align-items:center}
 @media (max-width:960px){
   .hero-inner{grid-template-columns:1fr}
-  .hero-art{order:-1;max-width:520px}
+  .hero-portrait{max-width:min(340px,100%);margin:0 auto}
 }
 
 .eyebrow{
@@ -184,13 +184,28 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .btn .arw{transition:transform .25s}
 .btn:hover .arw{transform:translateX(4px)}
 
-/* Hero 轴测线稿 */
-.hero-art{position:relative}
-.hero-art svg{width:100%;height:auto;overflow:visible}
-.hero-art .stroke{stroke:var(--ink);stroke-width:1;fill:none;opacity:.5}
-.hero-art .stroke-thin{stroke:var(--ink);stroke-width:.6;fill:none;opacity:.22}
-.hero-art .fill-soft{fill:rgba(19,22,17,.045)}
-.hero-art .goldst{stroke:var(--gold);stroke-width:1;fill:none;opacity:.85}
+/* 平面线稿（通用） */
+.sketch{position:relative}
+.sketch svg{width:100%;height:auto;overflow:visible}
+.sketch .stroke{stroke:var(--ink);stroke-width:1;fill:none;opacity:.5}
+.sketch .stroke-thin{stroke:var(--ink);stroke-width:.6;fill:none;opacity:.22}
+.sketch .fill-soft{fill:rgba(19,22,17,.045)}
+.sketch .goldst{stroke:var(--gold);stroke-width:1;fill:none;opacity:.85}
+
+/* Hero 肖像（装裱式：纸底 + 墨线边框） */
+.hero-portrait{position:relative;width:100%}
+.portrait-frame{
+  position:relative;margin:0;
+  padding:clamp(7px,.9vw,11px);
+  background:rgba(255,255,255,.55);
+  border:1px solid rgba(19,22,17,.15);
+  box-shadow:0 18px 40px -28px rgba(19,22,17,.5);
+}
+.portrait-frame img{display:block;width:100%;height:auto;filter:saturate(.97) contrast(1.03)}
+.hero-portrait .art-cap{margin-top:14px}
+
+/* 关于区装饰线稿 */
+.about-sketch{max-width:270px;margin-top:clamp(22px,3vw,34px);opacity:.5}
 .art-cap{
   font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
   display:flex;justify-content:space-between;margin-top:12px;border-top:1px solid var(--line-soft);padding-top:9px;
@@ -379,46 +394,14 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
         </div>
       </div>
 
-      <!-- 平面线稿（抽象示意，非具体项目图） -->
-      <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 420 400" fill="none">
-          <!-- 网格 -->
-          <g class="stroke-thin">
-            <path d="M20 20H400V380H20Z"/>
-            <path d="M20 110H400M20 200H400M20 290H400"/>
-            <path d="M115 20V380M210 20V380M305 20V380"/>
-          </g>
-          <!-- 平面外框 -->
-          <path class="stroke" d="M62 78H356V322H62Z"/>
-          <!-- 内墙 -->
-          <path class="stroke" d="M216 78V198"/>
-          <path class="stroke" d="M216 258H356"/>
-          <path class="stroke" d="M62 198H152"/>
-          <!-- 门洞（留白示意） -->
-          <path class="goldst" d="M216 198V214"/>
-          <path class="goldst" d="M166 198H152"/>
-          <!-- 家具块 -->
-          <rect class="fill-soft stroke" x="86" y="104" width="96" height="54"/>
-          <rect class="fill-soft stroke" x="86" y="228" width="56" height="56"/>
-          <rect class="fill-soft stroke" x="240" y="104" width="86" height="66"/>
-          <rect class="fill-soft stroke" x="240" y="278" width="94" height="26"/>
-          <!-- 轴网标注 -->
-          <g class="stroke-thin">
-            <path d="M62 350H356"/>
-            <path d="M62 344V356M216 344V356M356 344V356"/>
-          </g>
-          <!-- 尺寸箭头 -->
-          <g class="goldst">
-            <path d="M62 62H356"/>
-            <path d="M62 55V69M356 55V69"/>
-          </g>
-          <!-- 圆形辅助 -->
-          <circle class="stroke-thin" cx="308" cy="150" r="34"/>
-          <circle class="stroke-thin" cx="308" cy="150" r="46"/>
-        </svg>
+      <!-- 肖像 -->
+      <div class="hero-portrait">
+        <figure class="portrait-frame">
+          <img src="assets/portrait.jpg" alt="洪杰肖像 / Portrait of Hong Jie" width="960" height="1440" decoding="async">
+        </figure>
         <div class="art-cap">
-          <span data-i18n="hero.art1">平面 / 立面 / 清单</span>
-          <span>Concept Layout</span>
+          <span data-i18n="hero.art1">新开罗 · 埃及</span>
+          <span>Portrait</span>
         </div>
       </div>
     </div>
@@ -463,6 +446,38 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
             设计要能落地，报价要经得起核对。<em>两件事我都做。</em>
           </h3>
           <div class="quote" data-i18n="about.quote">“图纸、清单、现场，三者对得上，工程才算真正开始。”</div>
+
+          <!-- 平面线稿（抽象示意，非具体项目图） -->
+          <div class="about-sketch sketch" aria-hidden="true">
+            <svg viewBox="0 0 420 400" fill="none">
+              <g class="stroke-thin">
+                <path d="M20 20H400V380H20Z"/>
+                <path d="M20 110H400M20 200H400M20 290H400"/>
+                <path d="M115 20V380M210 20V380M305 20V380"/>
+              </g>
+              <path class="stroke" d="M62 78H356V322H62Z"/>
+              <path class="stroke" d="M216 78V198"/>
+              <path class="stroke" d="M216 258H356"/>
+              <path class="stroke" d="M62 198H152"/>
+              <path class="goldst" d="M216 198V214"/>
+              <path class="goldst" d="M166 198H152"/>
+              <rect class="fill-soft stroke" x="86" y="104" width="96" height="54"/>
+              <rect class="fill-soft stroke" x="86" y="228" width="56" height="56"/>
+              <rect class="fill-soft stroke" x="240" y="104" width="86" height="66"/>
+              <rect class="fill-soft stroke" x="240" y="278" width="94" height="26"/>
+              <g class="stroke-thin">
+                <path d="M62 350H356"/>
+                <path d="M62 344V356M216 344V356M356 344V356"/>
+              </g>
+              <g class="goldst">
+                <path d="M62 62H356"/>
+                <path d="M62 55V69M356 55V69"/>
+              </g>
+              <circle class="stroke-thin" cx="308" cy="150" r="34"/>
+              <circle class="stroke-thin" cx="308" cy="150" r="46"/>
+            </svg>
+            <div class="art-cap"><span>Plan · Elevation · BOQ</span><span>Concept Layout</span></div>
+          </div>
         </div>
 
         <div class="about-body reveal">
@@ -670,7 +685,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
       "hero.lead": "在开罗做设计与工程。从 CAD 平面到施工现场，从效果图到工程量清单——把空间想法做成可施工、可计价、可交付的方案。",
       "hero.cta1": "查看专业能力",
       "hero.cta2": "取得联系",
-      "hero.art1": "平面 / 立面 / 清单",
+      "hero.art1": "新开罗 · 埃及",
       "fact1.k": "工作语言", "fact1.v": "中文 · English · العربية",
       "fact2.k": "服务区域", "fact2.v": "埃及 · 沙特 · 中国",
       "fact3.k": "核心板块", "fact3.v": "设计 · 施工 · 投标 · 算量",
@@ -727,7 +742,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
       "hero.lead": "Designing and building in Cairo. From CAD plans to site execution, from renders to a priced BOQ — turning spatial ideas into work that can be built, costed and delivered.",
       "hero.cta1": "See expertise",
       "hero.cta2": "Get in touch",
-      "hero.art1": "Plan / Elevation / BOQ",
+      "hero.art1": "New Cairo · Egypt",
       "fact1.k": "Working languages", "fact1.v": "中文 · English · العربية",
       "fact2.k": "Markets", "fact2.v": "Egypt · Saudi Arabia · China",
       "fact3.k": "Core scope", "fact3.v": "Design · Fit-out · BOQ",
