@@ -306,10 +306,11 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .contact-sub{color:rgba(244,241,234,.62);max-width:52ch;font-size:.95rem;line-height:1.85}
 
 .contact-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
   background:rgba(244,241,234,.13);border:1px solid rgba(244,241,234,.13);
   margin-top:clamp(32px,5vw,54px);
 }
+@media (max-width:1000px){.contact-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:760px){.contact-grid{grid-template-columns:1fr}}
 .c-item{background:var(--dark);padding:clamp(20px,3vw,28px)}
 .c-k{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(244,241,234,.5);margin-bottom:9px}
@@ -616,7 +617,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
       </div>
       <div class="c-item">
         <div class="c-k" data-i18n="contact.k3">GitHub</div>
-        <div class="c-v"><a id="gh-link" href="https://github.com/DynastyGroup-Egypt" target="_blank" rel="noopener">github.com/DynastyGroup-Egypt</a></div>
+        <div class="c-v"><a id="gh-link" href="https://github.com/DynastyGroup-Egypt" target="_blank" rel="noopener">DynastyGroup-Egypt</a></div>
       </div>
       <div class="c-item">
         <div class="c-k" data-i18n="contact.k4">邮箱</div>
@@ -629,6 +630,14 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
       <div class="c-item">
         <div class="c-k" data-i18n="contact.k6">工作语言</div>
         <div class="c-v" data-i18n="contact.v6">中文 · English · العربية</div>
+      </div>
+      <div class="c-item">
+        <div class="c-k" data-i18n="contact.k7">电话</div>
+        <div class="c-v" data-i18n="contact.v7"><a href="tel:+201157063255">+20 115 706 3255</a></div>
+      </div>
+      <div class="c-item">
+        <div class="c-k" data-i18n="contact.k8">WhatsApp</div>
+        <div class="c-v" data-i18n="contact.v8"><a href="https://wa.me/201157063255" target="_blank" rel="noopener">wa.me/201157063255</a></div>
       </div>
     </div>
 
@@ -697,6 +706,8 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
       "contact.k4": "邮箱", "contact.v4": '<a href="mailto:Dynastydbd@gmail.com">Dynastydbd@gmail.com</a>',
       "contact.k5": "微信", "contact.v5": "Haoz131011",
       "contact.k6": "工作语言", "contact.v6": "中文 · English · العربية",
+      "contact.k7": "电话", "contact.v7": '<a href="tel:+201157063255">+20 115 706 3255</a>',
+      "contact.k8": "WhatsApp", "contact.v8": '<a href="https://wa.me/201157063255" target="_blank" rel="noopener">wa.me/201157063255</a>',
       "footer.copy": '© <span id="year">2026</span> 洪杰 · Hong Jie',
       "footer.note": "Interior Design · Fit-out · Tendering — Cairo, Egypt"
     },
@@ -752,6 +763,8 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
       "contact.k4": "Email", "contact.v4": '<a href="mailto:Dynastydbd@gmail.com">Dynastydbd@gmail.com</a>',
       "contact.k5": "WeChat", "contact.v5": "Haoz131011",
       "contact.k6": "Languages", "contact.v6": "中文 · English · العربية",
+      "contact.k7": "Phone", "contact.v7": '<a href="tel:+201157063255">+20 115 706 3255</a>',
+      "contact.k8": "WhatsApp", "contact.v8": '<a href="https://wa.me/201157063255" target="_blank" rel="noopener">wa.me/201157063255</a>',
       "footer.copy": '© <span id="year">2026</span> Hong Jie · 洪杰',
       "footer.note": "Interior Design · Fit-out · Tendering — Cairo, Egypt"
     }
