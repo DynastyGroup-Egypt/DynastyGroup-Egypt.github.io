@@ -108,6 +108,9 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 }
 .nav-links a:hover,.nav-links a.active{color:var(--ink)}
 .nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-links a.nav-ext{color:var(--gold);border-bottom:1px solid rgba(201,169,106,.45);padding-bottom:5px}
+.nav-links a.nav-ext::after{display:none}
+.nav-links a.nav-ext:hover{color:var(--ink);border-color:var(--ink)}
 
 .lang{display:flex;align-items:center;border:1px solid var(--line);flex:none}
 .lang button{
@@ -381,6 +384,7 @@ html[lang="en"] .works-k-en{display:none}
     <a href="#process" data-i18n="nav.process">工作流程</a>
     <a href="#stack" data-i18n="nav.stack">工具</a>
     <a href="#contact" data-i18n="nav.contact">联系</a>
+    <a class="nav-ext" href="https://dynastygroup-egypt.github.io/dynasty-website/" target="_blank" rel="noopener" data-i18n="nav.company">公司官网 ↗</a>
   </nav>
 
   <div class="lang" role="group" aria-label="Language">
@@ -734,6 +738,7 @@ html[lang="en"] .works-k-en{display:none}
 
     <div class="contact-foot">
       <span data-i18n="footer.copy">© <span id="year">2026</span> 洪杰 · Hong Jie</span>
+      <span><a href="https://dynastygroup-egypt.github.io/dynasty-website/" target="_blank" rel="noopener" data-i18n="footer.company">王朝建筑装饰 · 公司官网 ↗</a></span>
       <span data-i18n="footer.note">Interior Design · Fit-out · Tendering — Cairo, Egypt</span>
     </div>
   </div>
@@ -808,7 +813,7 @@ html[lang="en"] .works-k-en{display:none}
       "contact.h": "有项目要落地？<em>先把图纸和清单说清楚。</em>",
       "contact.sub": "室内设计、装饰施工、招投标文件与工程量清单相关的问题，欢迎直接联系。中、英、阿三语均可沟通。",
       "contact.k1": "所在地", "contact.v1": "埃及 · 新开罗 Al Yasmin 2",
-      "contact.k2": "所在机构", "contact.v2": "王朝建筑装饰工程有限公司",
+      "contact.k2": "所在机构", "contact.v2": '<a href="https://dynastygroup-egypt.github.io/dynasty-website/" target="_blank" rel="noopener">王朝建筑装饰工程有限公司 ↗</a>',
       "contact.k3": "GitHub",
       "contact.k4": "邮箱", "contact.v4": '<a href="mailto:Dynastydbd@gmail.com">Dynastydbd@gmail.com</a>',
       "contact.k5": "微信", "contact.v5": "Haoz131011",
@@ -816,7 +821,9 @@ html[lang="en"] .works-k-en{display:none}
       "contact.k7": "电话", "contact.v7": '<a href="tel:+201157063255">+20 115 706 3255</a>',
       "contact.k8": "WhatsApp", "contact.v8": '<a href="https://wa.me/201157063255" target="_blank" rel="noopener">wa.me/201157063255</a>',
       "footer.copy": '© <span id="year">2026</span> 洪杰 · Hong Jie',
-      "footer.note": "Interior Design · Fit-out · Tendering — Cairo, Egypt"
+      "footer.note": "Interior Design · Fit-out · Tendering — Cairo, Egypt",
+      "nav.company": "公司官网 ↗",
+      "footer.company": "王朝建筑装饰 · 公司官网 ↗"
     },
     en: {
       "brand.name": "Hong Jie",
@@ -881,7 +888,7 @@ html[lang="en"] .works-k-en{display:none}
       "contact.h": "A project to deliver? <em>Start with the drawings and the bill.</em>",
       "contact.sub": "For interior design, fit-out, tender documents or BOQ work, feel free to reach out. Chinese, English and Arabic all work.",
       "contact.k1": "Based in", "contact.v1": "New Cairo, Al Yasmin 2, Egypt",
-      "contact.k2": "Company", "contact.v2": "Dynasty Architectural Decoration Engineering Co., Ltd.",
+      "contact.k2": "Company", "contact.v2": '<a href="https://dynastygroup-egypt.github.io/dynasty-website/" target="_blank" rel="noopener">Dynasty Building Decoration ↗</a>',
       "contact.k3": "GitHub",
       "contact.k4": "Email", "contact.v4": '<a href="mailto:Dynastydbd@gmail.com">Dynastydbd@gmail.com</a>',
       "contact.k5": "WeChat", "contact.v5": "Haoz131011",
@@ -889,7 +896,9 @@ html[lang="en"] .works-k-en{display:none}
       "contact.k7": "Phone", "contact.v7": '<a href="tel:+201157063255">+20 115 706 3255</a>',
       "contact.k8": "WhatsApp", "contact.v8": '<a href="https://wa.me/201157063255" target="_blank" rel="noopener">wa.me/201157063255</a>',
       "footer.copy": '© <span id="year">2026</span> Hong Jie · 洪杰',
-      "footer.note": "Interior Design · Fit-out · Tendering — Cairo, Egypt"
+      "footer.note": "Interior Design · Fit-out · Tendering — Cairo, Egypt",
+      "nav.company": "Company ↗",
+      "footer.company": "Dynasty Building Decoration · Official site ↗"
     }
   };
 
