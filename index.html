@@ -266,6 +266,25 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 }
 
 /* ============================================================
+   代表作
+   ============================================================ */
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,3.6vw,46px) clamp(22px,3vw,38px);align-items:start}
+@media (max-width:900px){.works{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.works{grid-template-columns:1fr}}
+.works-k{
+  display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:2px;
+}
+.works-k .k-cn{font-size:.92rem;font-weight:600;letter-spacing:.01em}
+.works-k-en{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);flex:none}
+html[lang="en"] .works-k-en{display:none}
+.works-list{list-style:none;margin:0;padding:0}
+.works-list li{display:flex;gap:12px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line-soft)}
+.works-list li:last-child{border-bottom:0}
+.w-no{flex:none;width:20px;font-family:var(--serif);font-size:.7rem;letter-spacing:.08em;color:var(--gold)}
+.w-name{font-size:.9rem;line-height:1.6;color:var(--ink-soft)}
+
+/* ============================================================
    流程
    ============================================================ */
 .process{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(22px,3vw,34px) clamp(20px,3vw,30px)}
@@ -358,6 +377,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
   <nav class="nav-links">
     <a href="#about" data-i18n="nav.about">关于</a>
     <a href="#capabilities" data-i18n="nav.cap">专业能力</a>
+    <a href="#works" data-i18n="nav.works">代表作</a>
     <a href="#process" data-i18n="nav.process">工作流程</a>
     <a href="#stack" data-i18n="nav.stack">工具</a>
     <a href="#contact" data-i18n="nav.contact">联系</a>
@@ -539,11 +559,64 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
     </div>
   </section>
 
+  <!-- ================= 代表作 ================= -->
+  <section class="section" id="works">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-num">03</span>
+        <h2 class="sec-title" data-i18n="works.title">代表作</h2>
+        <span class="sec-note">Selected Works</span>
+      </div>
+
+      <div class="works reveal">
+        <div class="works-group">
+          <div class="works-k">
+            <span class="k-cn" data-i18n="works.g1">企业办公</span>
+            <span class="works-k-en">Corporate Office</span>
+          </div>
+          <ul class="works-list">
+            <li><span class="w-no">01</span><span class="w-name" data-i18n="works.1">Sinoma CDI 开罗总部办公室设计与装修</span></li>
+            <li><span class="w-no">02</span><span class="w-name" data-i18n="works.2">Sinopec 北非代表处办公室设计与装修</span></li>
+            <li><span class="w-no">03</span><span class="w-name" data-i18n="works.3">中化学天辰开罗设计中心设计与装修</span></li>
+            <li><span class="w-no">04</span><span class="w-name" data-i18n="works.4">Habib Al Mulla &amp; Partners 办公室设计与装修</span></li>
+            <li><span class="w-no">05</span><span class="w-name" data-i18n="works.5">Fabby 灯具厂办公楼设计与装修</span></li>
+            <li><span class="w-no">06</span><span class="w-name" data-i18n="works.6">埃及运河糖厂行政楼玻璃幕墙与室内装修</span></li>
+          </ul>
+        </div>
+
+        <div class="works-group">
+          <div class="works-k">
+            <span class="k-cn" data-i18n="works.g2">餐饮零售</span>
+            <span class="works-k-en">F&amp;B · Retail</span>
+          </div>
+          <ul class="works-list">
+            <li><span class="w-no">07</span><span class="w-name" data-i18n="works.7">开罗云海肴中餐厅设计与装修</span></li>
+            <li><span class="w-no">08</span><span class="w-name" data-i18n="works.8">开罗东方御府中餐厅设计与装修</span></li>
+            <li><span class="w-no">09</span><span class="w-name" data-i18n="works.9">开罗 Aicha 奶茶店装修</span></li>
+          </ul>
+        </div>
+
+        <div class="works-group">
+          <div class="works-k">
+            <span class="k-cn" data-i18n="works.g3">文旅娱乐</span>
+            <span class="works-k-en">Hospitality · Leisure</span>
+          </div>
+          <ul class="works-list">
+            <li><span class="w-no">10</span><span class="w-name" data-i18n="works.10">利恩之家民宿酒店设计与装修</span></li>
+            <li><span class="w-no">11</span><span class="w-name" data-i18n="works.11">船长俱乐部设计与装修</span></li>
+            <li><span class="w-no">12</span><span class="w-name" data-i18n="works.12">至尊 KTV 设计与装修</span></li>
+            <li><span class="w-no">13</span><span class="w-name" data-i18n="works.13">金色年华 KTV 设计与装修</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= 工作流程 ================= -->
   <section class="section" id="process">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="sec-num">03</span>
+        <span class="sec-num">04</span>
         <h2 class="sec-title" data-i18n="proc.title">工作流程</h2>
         <span class="sec-note">How it runs</span>
       </div>
@@ -587,7 +660,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
   <section class="section" id="stack">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="sec-num">04</span>
+        <span class="sec-num">05</span>
         <h2 class="sec-title" data-i18n="stack.title">常用工具</h2>
         <span class="sec-note">Toolset</span>
       </div>
@@ -597,11 +670,14 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
         <div class="chips">
           <span class="chip">AutoCAD</span>
           <span class="chip">SketchUp 2024</span>
-          <span class="chip">酷家乐</span>
           <span class="chip">Blender</span>
+          <span class="chip">Lumion 12.5</span>
           <span class="chip">Unreal Engine</span>
+          <span class="chip">酷家乐</span>
           <span class="chip">Stable Diffusion</span>
           <span class="chip">Seedance</span>
+          <span class="chip">Photoshop</span>
+          <span class="chip">CorelDRAW</span>
           <span class="chip">Excel / BOQ</span>
         </div>
       </div>
@@ -613,7 +689,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 <section class="contact" id="contact">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="sec-num">05</span>
+      <span class="sec-num">06</span>
       <h2 class="sec-title" style="color:var(--paper)" data-i18n="contact.title">联系</h2>
       <span class="sec-note" style="color:rgba(244,241,234,.45)">Get in touch</span>
     </div>
@@ -674,6 +750,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
       "brand.sub": "室内设计 · 装饰工程",
       "nav.about": "关于",
       "nav.cap": "专业能力",
+      "nav.works": "代表作",
       "nav.process": "工作流程",
       "nav.stack": "工具",
       "nav.contact": "联系",
@@ -703,6 +780,21 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
       "cap.4.t": "工程量清单与算量", "cap.4.d": "墙体拆除与新建、砌体、脚手架等分项算量，逐层拆分统计，按当地市场价组价并核对偏差。",
       "cap.5.t": "效果图与空间漫游", "cap.5.d": "高清效果图、彩平图与空间漫游动画，用于方案汇报、业主决策与投标演示。",
       "cap.6.t": "数字化设计工具链", "cap.6.d": "SketchUp、酷家乐、Blender、Unreal Engine 与 AI 辅助出图协同，压缩方案迭代与出图周期。",
+      "works.title": "代表作",
+      "works.g1": "企业办公", "works.g2": "餐饮零售", "works.g3": "文旅娱乐",
+      "works.1": "Sinoma CDI 开罗总部办公室设计与装修",
+      "works.2": "Sinopec 北非代表处办公室设计与装修",
+      "works.3": "中化学天辰开罗设计中心设计与装修",
+      "works.4": "Habib Al Mulla & Partners 办公室设计与装修",
+      "works.5": "Fabby 灯具厂办公楼设计与装修",
+      "works.6": "埃及运河糖厂行政楼玻璃幕墙与室内装修",
+      "works.7": "开罗云海肴中餐厅设计与装修",
+      "works.8": "开罗东方御府中餐厅设计与装修",
+      "works.9": "开罗 Aicha 奶茶店装修",
+      "works.10": "利恩之家民宿酒店设计与装修",
+      "works.11": "船长俱乐部设计与装修",
+      "works.12": "至尊 KTV 设计与装修",
+      "works.13": "金色年华 KTV 设计与装修",
       "proc.title": "工作流程",
       "proc.1.t": "需求与现场", "proc.1.d": "现场踏勘、量房与需求梳理，明确功能、预算与工期边界。",
       "proc.2.t": "方案设计", "proc.2.d": "平面布局与动线推敲，材料与工艺方向确认，输出多方案比较。",
@@ -731,6 +823,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
       "brand.sub": "Interior · Fit-out",
       "nav.about": "About",
       "nav.cap": "Expertise",
+      "nav.works": "Works",
       "nav.process": "Process",
       "nav.stack": "Toolset",
       "nav.contact": "Contact",
@@ -760,6 +853,21 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
       "cap.4.t": "BOQ &amp; Quantity Take-off", "cap.4.d": "Take-off for demolition, new walls, masonry and scaffolding, broken down floor by floor, priced at local market rates and reconciled against variance.",
       "cap.5.t": "Visualization &amp; Walkthrough", "cap.5.d": "High-resolution renders, coloured plans and spatial walkthrough animation for design reviews, client sign-off and tender presentations.",
       "cap.6.t": "Digital Design Workflow", "cap.6.d": "SketchUp, Kujiale, Blender, Unreal Engine and AI-assisted output working together to shorten iteration and drawing production.",
+      "works.title": "Selected Works",
+      "works.g1": "Corporate Office", "works.g2": "F&B · Retail", "works.g3": "Hospitality · Leisure",
+      "works.1": "Sinoma CDI — Cairo Headquarters Office",
+      "works.2": "Sinopec — North Africa Representative Office",
+      "works.3": "CNCEC Tianchen — Cairo Design Center",
+      "works.4": "Habib Al Mulla & Partners — Office Fit-out",
+      "works.5": "Fabby Lighting Factory — Office Building",
+      "works.6": "Suez Canal Sugar Factory — Admin Building Curtain Wall & Interiors",
+      "works.7": "Yunhaiyao Chinese Restaurant, Cairo",
+      "works.8": "Dongfang Yufu Chinese Restaurant, Cairo",
+      "works.9": "Aicha Bubble Tea Shop, Cairo",
+      "works.10": "Li'en House — Boutique Hotel & Homestay",
+      "works.11": "Captain Club",
+      "works.12": "Supreme KTV",
+      "works.13": "Golden Years KTV",
       "proc.title": "Process",
       "proc.1.t": "Brief &amp; Survey", "proc.1.d": "Site survey, measurement and brief definition — function, budget and programme boundaries set early.",
       "proc.2.t": "Concept Design", "proc.2.d": "Layout and circulation studies, material and detailing direction, with options compared side by side.",
